@@ -67,7 +67,7 @@ function pic(p){var a=photosOk[p.id];return a?a.u:p.foto}
 function photos(p){var l=(Array.isArray(p.fotos)?p.fotos:[]).filter(Boolean);if(!l.length&&pic(p))l=[pic(p)];return l.slice(0,3)}
 function complete(p){return(photos(p).length?3:0)+(p.t?1:0)+(p.h?1:0)+(typeof p.lat==='number'?1:0)}
 function byComplete(a){return a.slice().sort(function(x,y){return complete(y)-complete(x)||x.n.localeCompare(y.n)})}
-var COV={'Restaurantes':['#e4efe3','#2f6a4f'],'Hamburguerias':['#fde1d3','#b4472a'],'Pizzarias':['#fff0c9','#8a5d00'],'Lanchonetes':['#fbe4e0','#a3412c'],'Pastelarias':['#ffe9d0','#8d4f10'],'Cafeterias e padarias':['#efe3d6','#6b4a33'],'Açaíterias':['#f1e4f3','#6d2f7a'],'Bares':['#f6e7c8','#7a4a12']};
+var COV={'Restaurantes':['#e4efe3','#2f6a4f'],'Hamburguerias':['#ffe9cf','#8a4b0c'],'Pizzarias':['#fff0c9','#8a5d00'],'Lanchonetes':['#fde3e3','#b0141e'],'Pastelarias':['#ffe9d0','#8d4f10'],'Cafeterias e padarias':['#efe3d6','#6b4a33'],'Açaíterias':['#f1e4f3','#6d2f7a'],'Bares':['#f6e7c8','#7a4a12']};
 function photo(p,cls){var u=pic(p),c=COV[p.g]||['#efe9df','#5c564e'],ini=(p.n.replace(/[^A-Za-zÀ-ÿ0-9]/g,' ').trim()[0]||'M').toUpperCase();
  return '<span class="'+cls+' cov" style="--c1:'+c[0]+';--c2:'+c[1]+'" aria-hidden="true"><b>'+esc(ini)+'</b>'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-oe="rm">':(p.logo?'<img class="lg" src="'+esc(p.logo)+'" alt="" loading="lazy" data-oe="rm">':''))+'</span>'}
 function heartBtn(p){var on=saved.has(p.id);return '<button class="heart'+(on?' on':'')+'" data-heart="'+esc(p.id)+'" aria-pressed="'+on+'" aria-label="'+(on?'Remover ':'Salvar ')+esc(p.n)+(on?' dos salvos':'')+'">salvar</button>'}
