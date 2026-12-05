@@ -114,7 +114,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  +grp('Mostrar só','<div class="fchips">'+chips(FLAGS,fl,'fflag',cntFlag)+'</div>')
  +'<div class="fbar fbar2"><button class="fclr" data-fclear>Limpar</button><button class="fap" data-fapply>'+(n?'Ver '+n+(n===1?' lugar':' lugares'):'Nenhum lugar')+'</button></div>'}
 function renderHome(){
- renderSections();var fc=(S.cat!=='Tudo'?1:0)+(S.region!=='Tudo'?1:0)+S.flags.length;$('homeFilt').querySelector('span').textContent='Filtros'+(fc?' ('+fc+')':'');
+ renderSections();var fc=(S.cat!=='Tudo'?1:0)+(S.region!=='Tudo'?1:0)+S.flags.length;$('homeFilt').querySelector('span').textContent=fc?String(fc):'';$('homeFilt').setAttribute('aria-label','Filtros'+(fc?' ('+fc+' ativos)':''));
  var pp=pubPlaces();var d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%Math.max(pp.length,1),h=pp[k];
  $('hero').innerHTML=h?'<div class="hero"><button class="hero-main" data-open="'+esc(h.id)+'">'+photo(h,'hphoto')+'<span class="hbody"><b>'+esc(dn(h))+'</b><small>'+esc(h.g)+' · '+esc(region(h))+'</small>'+openBadge(h)+'<i>'+esc(h.d)+'</i></span></button><div class="hero-act"><button class="btn" data-open="'+esc(h.id)+'">Ver detalhes</button><button class="btn ghost" data-surprise>Surpreenda-me</button></div></div>':'';
  if(LOADING){$('hero').innerHTML='<div class="skel big" aria-hidden="true"></div>';renderRecent();return}
@@ -344,7 +344,7 @@ if(D.sheet){openSheet(D.sheet);return}
  if(D.navstep){navStep(+D.navstep);return}
  if(D.open){navFrom(t,D.open);openDetail(D.open);return}
  if(D.homecat!==undefined){resetSearch();S.cat=D.homecat;renderSearch();go('buscar');return}
- if(D.cat!==undefined){S.cat=D.cat;renderSearch();return}
+ if(D.hcat!==undefined){resetSearch();S.cat=D.hcat;S.mode='list';renderSearch();go('buscar');return}if(D.cat!==undefined){S.cat=D.cat;renderSearch();return}
  if(D.region!==undefined){S.region=D.region;renderSearch();return}
  if(D.flag){var fi=S.flags.indexOf(D.flag);if(fi>-1)S.flags.splice(fi,1);else S.flags.push(D.flag);renderSearch();return}
  if(D.surprise!==undefined){var pool=pubPlaces().filter(match);if(!pool.length)pool=pubPlaces();openDetail(pool[Math.floor(Math.random()*pool.length)].id);return}

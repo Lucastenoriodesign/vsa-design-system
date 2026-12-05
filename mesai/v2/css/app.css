@@ -1175,3 +1175,13 @@ html:not(.kbd) :focus-visible{outline:none!important}
 #fsheet .fbar2{box-shadow:0 60px 0 #fff;z-index:3}
 #fsheet{padding-top:6px}
 #fsheet .filter.off,#filters .filter.off{color:#b5b5b5;border:1.5px solid #ededed;opacity:1}
+
+/* 05/12/2026: busca da home com botão de filtros dentro e 3 categorias sem ícone */
+#homeSearch{position:relative;padding-right:64px}
+#homeSearch .sfilt{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:48px;height:48px;border:0;border-radius:14px;background:#f2f2f4;color:#444;display:grid;place-items:center}
+#homeSearch .sfilt svg{width:24px;height:24px}
+#homeSearch .sfilt .sfn:empty{display:none}
+#homeSearch .sfilt .sfn{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#111;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.quick-row.qr2{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:none}
+.quick-row.qr2 .qk{flex:none;min-height:48px;padding:0 20px;border-radius:14px;border:1.5px solid #e5e5e5;background:#fff;color:#2a2a2a;font-size:16px;font-weight:500}
+.quick-row.qr2 .qk{font-weight:500!important;min-height:52px!important}
