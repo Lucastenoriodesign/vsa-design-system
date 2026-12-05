@@ -7,5 +7,8 @@ var MESAI_CONFIG = {
   googleLogin: false,
   // Planos e Mesaí+: ficam escondidos (banner, perfil, tela de oferta) até existir cobrança de verdade.
   // Para religar, troque para true.
-  planos: true
+  planos: true,
+  // Chave do Google Maps (Maps JavaScript API), restrita aos sites do Mesaí no Google Cloud.
+  // Vazia = usa o mapa antigo. Preencha para ligar o Google Maps.
+  googleMapsKey: ''
 };
