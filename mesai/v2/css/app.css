@@ -1144,3 +1144,6 @@ h1,h2,h3,.sheet-head b{text-wrap:balance}
 .opt input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--coral-dark)}
 /* Anel de foco só para quem navega pelo teclado (no toque ele aparecia sozinho ao abrir telas) */
 html:not(.kbd) :focus-visible{outline:none!important}
+/* Revisão 4: abas da comunidade cabem em telas estreitas; links do detalhe com área de toque maior */
+.cm-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cm-tabs::-webkit-scrollbar{display:none}.cm-tabs>*{flex:none}
+.dofer a{display:inline-flex;align-items:center;min-height:40px}
