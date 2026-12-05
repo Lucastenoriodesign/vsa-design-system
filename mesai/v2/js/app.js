@@ -100,7 +100,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  var fl=function(k){return S.flags.indexOf(k)>-1};
  var cats=CATS.map(function(c){return [c[0],c[1]]}),regs=REGIONS.map(function(r){return [r,r==='Tudo'?'Toda a região':r]});
  var sorts=[['comp','Mais completos'],['az','A–Z'],['reg','Por região'],['dist','Mais perto']];
- var dias=DIAS.map(function(d,i){return ['day:'+i,d]});
+ var dias=DIAS.map(function(d,i){return ['day:'+i,d.charAt(0)]});
  var coz=COZ.map(function(c){return ['ck:'+c[0],c[1]]}),dif=DIFS.map(function(c){return ['df:'+c[0],c[1]]});
  var semHor=dias.every(function(d){return cntFlag(d[0])===0});
  var semDif=dif.every(function(d){return cntFlag(d[0])===0});
@@ -112,7 +112,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  +(hasMoments()?grp('Momento da refeição','<div class="fchips">'+chips(MOMENTS.map(function(m){return ['mo:'+m[0],m[1]]}),fl,'fflag')+'</div>'):'')
  +grp('Diferenciais','<div class="fchips">'+chips(dif,fl,'fflag',cntFlag)+'</div>',semDif?'Opções em cinza ainda não têm dado confirmado nos lugares; ligam conforme completamos.':'Opções em cinza ainda não têm dado confirmado.')
  +grp('Mostrar só','<div class="fchips">'+chips(FLAGS,fl,'fflag',cntFlag)+'</div>')
- +'<div class="fbar"><button class="btn block" data-fapply>'+(n?'Ver '+n+(n===1?' lugar':' lugares'):'Nenhum lugar com esses filtros')+'</button><button class="link" data-fclear>Limpar tudo</button></div>'}
+ +'<div class="fbar fbar2"><button class="fclr" data-fclear>Limpar</button><button class="fap" data-fapply>'+(n?'Ver '+n+(n===1?' lugar':' lugares'):'Nenhum lugar')+'</button></div>'}
 function renderHome(){
  renderSections();var fc=(S.cat!=='Tudo'?1:0)+(S.region!=='Tudo'?1:0)+S.flags.length;$('homeFilt').querySelector('span').textContent='Filtros'+(fc?' ('+fc+')':'');
  var pp=pubPlaces();var d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%Math.max(pp.length,1),h=pp[k];

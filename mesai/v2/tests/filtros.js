@@ -14,7 +14,7 @@ const { abrir, relator, BASE } = require('./_lib');
   const abrirFolha = async () => { if (!(await page.isVisible('#homeFilt'))) await page.click('.bottom .nav[data-go=inicio]'); await page.click('#homeFilt'); await page.waitForSelector('[data-fapply]'); };
   const botao = async () => (await page.textContent('[data-fapply]')).trim();
   const esperado = () => page.evaluate(() => pubPlaces().filter(match).length);
-  const texto = n => n ? 'Ver ' + n + (n === 1 ? ' lugar' : ' lugares') : 'Nenhum lugar com esses filtros';
+  const texto = n => n ? 'Ver ' + n + (n === 1 ? ' lugar' : ' lugares') : 'Nenhum lugar';
 
   async function testar(flag, rotulo) {
     await abrirFolha();

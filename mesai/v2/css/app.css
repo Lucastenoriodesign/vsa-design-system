@@ -1148,9 +1148,29 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .cm-tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cm-tabs::-webkit-scrollbar{display:none}.cm-tabs>*{flex:none}
 .dofer a{display:inline-flex;align-items:center;min-height:40px}
 /* 05/12/2026: identidade vermelha com degradê (mesmo do ícone) */
-.btn:not(.ghost):not(.out):not(.saved),.fbar .btn,.onb-btn,.o2-cta,#fsheet .filter.active,.b2 .ic,.tagc.coral{background:var(--grad)!important;border-color:#c4101c}
+.btn:not(.ghost):not(.out):not(.saved),.fbar .btn,.onb-btn,.o2-cta,.b2 .ic,.tagc.coral{background:var(--grad)!important;border-color:#c4101c}
 .btn:not(.ghost):not(.out):not(.saved){box-shadow:0 6px 16px #c4101c38}
 /* botões das boas-vindas no vermelho: texto branco, sem borda inferior "afundada" */
 .onb .o2-cta,.onb .onb-btn,.onb.o2 .of3 .o2-cta,.onb.o2 .onb-s.offer.of2 .o2-cta{color:#fff!important;border-radius:99px;height:56px;box-shadow:0 8px 18px #c4101c40!important}
 .onb.o2 .of3 .o2-cta{box-shadow:0 8px 18px #c4101c40,0 0 0 10px #fff!important}
 .onb.o2 .of3 p.of3-kick{color:#fff}
+
+/* 05/12/2026: filtros limpos, sem cor (estilo neutro: contorno cinza, ativo preto) */
+#fsheet .fgroup,#filters .fgroup{margin:0 0 26px}
+#fsheet .flabel,#filters .flabel{display:block;font-size:17px;font-weight:700;letter-spacing:0;text-transform:none;color:#111;margin:0 0 12px}
+#fsheet .flabel::before,#filters .flabel::before{display:none!important}
+#fsheet .fchips,#filters .fchips{display:flex;flex-wrap:wrap;gap:10px}
+#fsheet .filter,#filters .filter{min-height:44px;padding:0 16px;border-radius:14px;border:1.5px solid #e5e5e5;background:#fff!important;color:#222;font-size:15px;font-weight:500;box-shadow:none}
+#fsheet .filter i,#filters .filter i{font-style:normal;color:#9a9a9a;font-weight:500;margin-left:4px}
+#fsheet .filter.active,#filters .filter.active{background:#111!important;border-color:#111;color:#fff}
+#fsheet .filter.active i,#filters .filter.active i{color:#bbb}
+#fsheet .filter.off,#filters .filter.off{color:#c4c4c4;border-color:#efefef}
+#fsheet .fdias{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+#fsheet .fdias .filter{padding:0;aspect-ratio:1;min-height:0;justify-content:center}
+#fsheet .fnote,#filters .fnote{color:#8a8a8a;font-size:14px;margin:10px 0 0}
+#fsheet .fbar2{position:sticky;bottom:0;display:flex;gap:12px;padding:14px 0 calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eee;margin-top:8px}
+#fsheet .fbar2 .fclr{flex:0 0 34%;height:54px;border-radius:16px;border:1.5px solid #e5e5e5;background:#fff;color:#222;font-size:17px;font-weight:600}
+#fsheet .fbar2 .fap{flex:1;height:54px;border-radius:16px;border:0;background:#111!important;color:#fff;font-size:17px;font-weight:700;box-shadow:none}
+#fsheet .fdias .filter i{display:none}
+#fsheet .fbar2{box-shadow:0 60px 0 #fff;z-index:3}
+#fsheet{padding-top:6px}
