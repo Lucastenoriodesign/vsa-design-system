@@ -36,7 +36,7 @@ App de Lucas Tenório (MESAÍ APP LTDA, CNPJ 45.165.617/0001-03, Maceió/AL). Gu
 
 ## Segurança
 - `v2/js/seguranca.js` aplica CSP e anti-clickjacking fora de localhost (`?csp=1` testa). Sem JS inline (`onerror` etc.): use `data-oe` ou ouvintes. Todo texto de usuário passa por `esc()`.
-- Travas do servidor estão em `agencia/sql/` (01 e 03) e ainda **não foram aplicadas**; veja `agencia/relatorios/seguranca.md`.
+- Travas do servidor (`agencia/sql/` 01, 03, 03b e 04) **aplicadas** em 05/12/2026: RLS em todas as tabelas, pontos protegidos, check-in com data do servidor, anti-spam (comentários, sugestões, marcações, denúncias), bucket `avatars` só imagem até 2 MB. Premium (`hasPlus`) ainda é só no app: validar no servidor antes de cobrar.
 
 ## Agência (um agente por setor)
 - Os agentes ficam em `.claude/agents/` e o mapa está em `AGENCIA.md` (dados, fotos, dev, QA, design, backend, comunidade, marketing, legal, nativo/lojas). A sessão principal coordena; antes de publicar, o `qa-testes` reporta.

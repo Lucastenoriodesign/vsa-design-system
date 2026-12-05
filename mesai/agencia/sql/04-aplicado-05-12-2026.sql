@@ -1,0 +1,8 @@
+-- Mesaí · Supabase · 05/12/2026 · APLICADO (migração seguranca_04_antispam_upload_denuncias)
+-- Conteúdo = 03b-restante-para-colar.sql + extras abaixo. Constraints de perfil validadas.
+-- Extras:
+--  * comentários: máx. 1000 caracteres; sugestões: nome 120 / texto 1000
+--  * denúncias (content_reports): máx. 20 por dia por usuário (trigger reports_antispam_trg)
+--  * comments_moderate: user_id e created_at não mudam no update; não-admin não muda status,
+--    exceto via trigger interno (pg_trigger_depth >= 2) — conserta a ocultação automática por 3 denúncias, que era desfeita.
+-- Conferido antes: RLS ligada em todas as tabelas de public; políticas por auth.uid(); admins só lê a si mesmo.

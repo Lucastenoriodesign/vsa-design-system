@@ -100,7 +100,7 @@ var API = (function () {
     profile: function () { return http('/rest/v1/profiles?select=display_name,points,avatar_url&id=eq.' + session.user.id).then(function (r) { return r && r[0]; }); },
     uploadAvatar: function (file) {
       var path = session.user.id + '/avatar.jpg';
-      return fetch(URL + '/storage/v1/object/avatars/' + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': file.type || 'image/jpeg', 'x-upsert': 'true' }, body: file })
+      return fetch(URL + '/storage/v1/object/avatars/' + path, { method: 'POST', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token, 'Content-Type': (/^image\/(jpeg|png|webp)$/.test(file.type) ? file.type : 'image/jpeg'), 'x-upsert': 'true' }, body: file })
         .then(function (r) { if (!r.ok) throw new Error('upload falhou'); var url = URL + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
           return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { avatar_url: url }, prefer: 'return=minimal' }).then(function () { return url; }); });
     },
