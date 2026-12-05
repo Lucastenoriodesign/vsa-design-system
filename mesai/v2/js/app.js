@@ -101,7 +101,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  var cats=CATS.map(function(c){return [c[0],c[1]]}),regs=REGIONS.map(function(r){return [r,r==='Tudo'?'Toda a região':r]});
  var sorts=[['comp','Mais completos'],['az','A–Z'],['reg','Por região'],['dist','Mais perto']];
  var dias=DIAS.map(function(d,i){return ['day:'+i,d.charAt(0)]});
- var coz=COZ.map(function(c){return ['ck:'+c[0],c[1]]}),dif=['estac','ar','kids','wifi','externa','musica','reserva'].map(function(k){var c=DIFS.filter(function(x){return x[0]===k})[0];return ['df:'+k,c[1]]});
+ var coz=COZ.map(function(c){return ['ck:'+c[0],c[1]]}),dif=['estac','ar','kids','wifi','externa','musica','reserva'].map(function(k){var c=DIFS.filter(function(x){return x[0]===k})[0];return ['df:'+k,c[1]]}).concat([['pet','Aceita pet']]);
  var semHor=dias.every(function(d){return cntFlag(d[0])===0});
  var semDif=dif.every(function(d){return cntFlag(d[0])===0});
  return grp('Ordenar','<div class="fchips">'+chips(sorts,function(k){return S.sort===k},'fsort')+'</div>')
@@ -111,7 +111,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  +grp('Dias da semana','<div class="fchips fdias">'+chips(dias,fl,'fflag',cntFlag)+'</div>',semHor?'Os horários ainda estão sendo coletados; este filtro liga quando houver.':'Mostra lugares que abrem no(s) dia(s) marcado(s).')
  +(hasMoments()?grp('Momento da refeição','<div class="fchips">'+chips(MOMENTS.map(function(m){return ['mo:'+m[0],m[1]]}),fl,'fflag')+'</div>'):'')
  +grp('Diferenciais','<div class="fchips">'+chips(dif,fl,'fflag',cntFlag)+'</div>',semDif?'Opções em cinza ainda não têm dado confirmado nos lugares; ligam conforme completamos.':'Opções em cinza ainda não têm dado confirmado.')
- +grp('Mostrar só','<div class="fchips">'+chips(FLAGS,fl,'fflag',cntFlag)+'</div>')
+ +grp('Mostrar só','<div class="fchips">'+chips(FLAGS.filter(function(f){return f[0]!=='pet'}),fl,'fflag',cntFlag)+'</div>')
  +'<div class="fbar fbar2"><button class="fclr" data-fclear>Limpar</button><button class="fap" data-fapply>'+(n?'Ver '+n+(n===1?' lugar':' lugares'):'Nenhum lugar')+'</button></div>'}
 function renderHome(){
  renderSections();var fc=(S.cat!=='Tudo'?1:0)+(S.region!=='Tudo'?1:0)+S.flags.length;$('homeFilt').querySelector('span').textContent=fc?String(fc):'';$('homeFilt').setAttribute('aria-label','Filtros'+(fc?' ('+fc+' ativos)':''));
