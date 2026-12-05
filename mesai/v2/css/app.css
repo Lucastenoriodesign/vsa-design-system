@@ -1101,3 +1101,20 @@ h1,h2,h3,.sheet-head b{text-wrap:balance}
 @media(max-width:360px){.of3-opt{gap:8px;padding:10px}.of3-pr b{font-size:17px}.of3-pr small{white-space:normal;max-width:96px}.of3-nm{font-size:var(--fs-sm)}.of3-tabs button{font-size:12px}.onb.o2 .of3 h2.of3-title{font-size:20px}.of3-badge{font-size:12px;letter-spacing:.12em}}
 .of3-sp.s1{left:12px;top:12px}.of3-sp.s2{right:12px;bottom:10px}
 .onb.o2 .o2-bub{font-size:clamp(9px,4.1cqw,15px)}.onb.o2 .o2-bub b{font-size:clamp(8px,3cqw,12px)}
+
+/* Mapa novo: base CARTO Voyager nítida, pins com logo e grupo do shopping (05/12/2026) */
+.lmap{height:min(68dvh,560px)}
+.lmap .leaflet-tile-pane{filter:saturate(.9)}
+.mpin2{position:relative}
+.mpin2::after{content:"";position:absolute;left:50%;bottom:0;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg);box-shadow:2px 2px 4px #0003}
+.mpin2>img,.mpin2>b{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:var(--coral-dark);color:#fff;font:800 17px/1 inherit;object-fit:cover;box-shadow:0 3px 10px #0004}
+.mpin2.aberto>img,.mpin2.aberto>b{border-color:var(--green)}
+.mgrp{display:flex!important;align-items:center;gap:6px;width:auto!important;white-space:nowrap;padding:6px 12px 6px 6px;border-radius:999px;background:var(--ink,#2b1a14);color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 14px #0005;border:2px solid #fff}
+.mgrp .mg-n{display:grid;place-items:center;min-width:28px;height:28px;border-radius:999px;background:var(--coral-dark);font-weight:800}
+.mlist .ml-sc{max-height:260px;overflow:auto;margin-top:8px;display:grid;gap:4px}
+.ml-it{display:flex;align-items:center;gap:10px;width:100%;padding:6px;border:0;border-radius:12px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.ml-it:active,.ml-it:hover{background:var(--line)}
+.ml-it img,.ml-it i{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:var(--line)}
+.ml-it span{display:flex;flex-direction:column;font-weight:700;font-size:13px;line-height:1.2;flex:1;min-width:0}
+.ml-it em{font-style:normal;font-weight:500;font-size:12px;opacity:.65}
+.ml-it u{text-decoration:none;font-size:11px;font-weight:700;color:var(--green)}
