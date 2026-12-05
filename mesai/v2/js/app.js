@@ -1,3 +1,4 @@
+document.addEventListener('keydown',function(e){if(e.key==='Tab')document.documentElement.classList.add('kbd')});document.addEventListener('pointerdown',function(){document.documentElement.classList.remove('kbd')});
 var PLANOS=!(typeof MESAI_CONFIG!=='undefined'&&MESAI_CONFIG.planos===false);
 if(!PLANOS){document.body.classList.add('sem-planos');(function(){var b=document.querySelector('#btrack .bslide[data-go="planos"]');if(b){b.remove();var ds=document.querySelectorAll('#bdots i');if(ds.length)ds[ds.length-1].remove()}var r=document.querySelector('#view-perfil .row[data-go="planos"]');if(r){var g=r.closest('.group');if(g){var h=g.previousElementSibling;if(h&&h.classList.contains('grp'))h.remove();g.remove()}}var o=document.querySelector('.onb-s.offer');if(o)o.hidden=true})()}
 try{if(/[?&]primeiro-acesso=1/.test(location.search))localStorage.removeItem("mesai-onboarded")}catch(e){}
@@ -11,6 +12,7 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function catImg(g){var c=CATS.find(function(x){return x[0]===g});return c&&c[2]||'assets/cat-regional.jpg'}
 function region(p){var r=p.r;return r.indexOf('Shopping')>-1?'Shopping Pátio':r.indexOf('Graciliano')>-1?'Graciliano Ramos':r.indexOf('Eust')>-1?'Eustáquio Gomes':'Cidade Universitária'}
+function sing(g){var c=CATS.filter(function(x){return x[0]===g})[0];return c?c[1]:g}
 function dn(p){return p.n.replace(/ - Shopping Pátio Maceió$/,'')}
 function shortAddr(p){return p.e.replace(/, Cidade Universitária, Maceió - AL$/,'').replace(/, Maceió - AL$/,'')}
 var photosOk=load('mesai-photos',{});
@@ -203,7 +205,7 @@ function openSheet(k){lastFocus=document.activeElement;var T='',B='';
  else if(k==='bairro'){T='Escolher bairro';B='<p class="sheet-copy">Por enquanto o Mesaí cobre só este bairro. Os outros chegam aos poucos.</p>'+BAIRROS_ATIVOS.map(function(n){return bairroRow(n)}).join('')+'<h3 class="sec-t">Em breve</h3>'+BAIRROS_MCZ.filter(function(n){return BAIRROS_ATIVOS.indexOf(n)<0}).map(function(n){return '<div class="opt brr off"><span>'+esc(n)+'</span><em>em breve</em></div>'}).join('')}
  else if(k==='edit'){T='Gerenciar perfil';B='<form class="form" id="profForm"><label>Seu nome<input name="name" maxlength="40" value="'+esc(prof.name||'')+'" required></label><button class="btn block" type="submit">Salvar</button></form><div class="note only-local">O nome fica salvo só neste aparelho. Ainda não há conta nem e-mail.</div>'}
  else if(k==='security'){T='Conta e segurança';B=accountHtml()}
- else if(k==='notif'){T='Notificações';B=notifsHtml()+'<label class="opt">Novos lugares na região<input type="checkbox" data-notif="novos"'+(notif.novos?' checked':'')+'></label><label class="opt">Respostas e aprovação dos meus comentários<input type="checkbox" data-notif="comunidade"'+(notif.comunidade?' checked':'')+'></label><div class="note">Os avisos de lugar novo aparecem aqui dentro do app, no sininho. Aviso com o app fechado (push) vem numa próxima versão.'+(hasPlus()?'':' Depois do teste de 7 dias, os alertas de lugar novo são um recurso do Mesaí+.')+'</div>'}
+ else if(k==='notif'){T='Notificações';B=notifsHtml()+'<label class="opt">Novos lugares na região<input type="checkbox" data-notif="novos"'+(notif.novos?' checked':'')+'></label><label class="opt">Respostas e aprovação dos meus comentários<input type="checkbox" data-notif="comunidade"'+(notif.comunidade?' checked':'')+'></label><div class="note">Os avisos de lugar novo aparecem aqui, no sininho. Em breve eles também chegam no seu celular, mesmo com o app fechado.'+(hasPlus()?'':' Depois do teste de 7 dias, os alertas de lugar novo são um recurso do Mesaí+.')+'</div>'}
  else if(k==='lang'){T='Idioma';B='<label class="opt">Português (Brasil)<input type="radio" name="lg" checked></label><label class="opt"><span>English <small>em breve</small></span><input type="radio" name="lg" disabled></label><label class="opt"><span>Español <small>em breve</small></span><input type="radio" name="lg" disabled></label>'}
  else if(k==='theme'){T='Tema';B='<label class="opt">Claro<input type="radio" name="th" checked></label><label class="opt"><span>Escuro <small>em breve</small></span><input type="radio" name="th" disabled></label><label class="opt"><span>Automático <small>em breve</small></span><input type="radio" name="th" disabled></label>'}
  else if(k==='points'){T='Meus pontos';var hist=checkins.slice().reverse().map(function(c){var p=byId(c.id);return '<div class="mini"><span>'+esc(p?p.n:'Lugar')+'<small>'+esc(c.d)+'</small></span><b>+10</b></div>'}).join('');B='<div class="pts"><b>'+points()+'</b><span>pontos neste aparelho</span></div><p class="sheet-copy">Ganhe 10 pontos por marcar “Estive aqui” em um lugar (1 vez por lugar por dia). Em breve: pontos por avaliações aprovadas e fotos.</p><div class="note only-local">Os pontos ainda são locais. Viram pontos de verdade, com níveis e recompensas, quando existir conta e servidor.</div>'+(hist||'<div class="empty">Sem check-ins ainda.</div>')}
@@ -286,7 +288,7 @@ function openDetail(id){var p=byId(id);if(!p)return;if(recent[0]!==id)addRecent(
  if(DMAP){DMAP.remove();DMAP=null}
  var col=[];
  if(o!==null)col.push('<div class="'+(o?'on':'off')+'"><b>'+(o?'Aberto':'Fechado')+'</b><small>'+esc(hojeTxt(p))+'</small></div>');
- col.push(p.selo?'<div class="dselo"><b>'+ico('star',true)+'</b><small>'+esc(p.selo)+'</small></div>':'<div><b>'+ico('food')+'</b><small>'+esc(p.g)+'</small></div>');
+ col.push(p.selo?'<div class="dselo"><b>'+ico('star',true)+'</b><small>'+esc(p.selo)+'</small></div>':'<div><b>'+ico('food')+'</b><small>'+esc(sing(p.g))+'</small></div>');
  if(fl)col.push('<div><b>'+fl+'</b><small>'+(fl===1?'foto':'fotos')+'</small></div>');
  var of=['<li>'+ico('food')+'<span>Para comer no local</span></li>'];
  if(p.h){var sl=slotsDia(p,hoje);of.push('<li>'+ico('clock')+'<span>'+(sl.length?'Hoje: '+esc(sl.join(' e ')):'Fechado hoje')+'</span></li>')}
@@ -429,7 +431,7 @@ var NOTIFS=[];
 function buildNotifs(){
  var read=load('mesai-notif-read',[]),pp=(typeof pubPlaces==='function'?pubPlaces():[]),out=[];
  var d=new Date(),k=(d.getFullYear()*372+d.getMonth()*31+d.getDate())%Math.max(pp.length,1),h=pp[k];
- if(h)out.push({id:'dia-'+d.toISOString().slice(0,10),k:'dia',t:'Lugar do dia: '+h.n,p:h.g+' em '+region(h)+'. Toque para ver endereço e rota.',d:'Hoje',open:h.id});
+ if(h)out.push({id:'dia-'+d.toISOString().slice(0,10),k:'dia',t:'Lugar do dia: '+dn(h),p:sing(h.g)+' · '+region(h)+'. Toque para ver endereço e rota.',d:'Hoje',open:h.id});
  if(notif.novos!==false&&hasPlus())newAlerts().forEach(function(a){var x=byId(a.id);if(x&&visible(x)&&inBairro(x))out.push({id:'novo-'+x.id,k:'lugar',t:'Lugar novo em '+bairro,p:x.n+' ('+x.g+') entrou no Mesaí em '+region(x)+'.',d:'Novidades',open:x.id})});
  if(PLANOS&&interest.some(function(k){return /^consumidor:/.test(k)}))out.push({id:'trial-start',k:'trial',t:'Seu teste grátis de 7 dias começou',p:'Mesaí+ liberado até '+trialEndText()+'. Salve lugares, ganhe pontos e receba alertas de lugar novo.',d:'Novidades'});
  var pts=points();if(pts>0)out.push({id:'pts-'+pts,k:'pontos',t:'Você tem '+pts+' pontos',p:'Cada check-in em um lugar soma 10 pontos.',d:'Novidades'});
