@@ -101,7 +101,7 @@ function filtersHtml(){var n=pubPlaces().filter(match).length;
  var cats=CATS.map(function(c){return [c[0],c[1]]}),regs=REGIONS.map(function(r){return [r,r==='Tudo'?'Toda a região':r]});
  var sorts=[['comp','Mais completos'],['az','A–Z'],['reg','Por região'],['dist','Mais perto']];
  var dias=DIAS.map(function(d,i){return ['day:'+i,d.charAt(0)]});
- var coz=COZ.map(function(c){return ['ck:'+c[0],c[1]]}),dif=DIFS.map(function(c){return ['df:'+c[0],c[1]]});
+ var coz=COZ.map(function(c){return ['ck:'+c[0],c[1]]}),dif=['estac','ar','kids','wifi','externa','musica','reserva'].map(function(k){var c=DIFS.filter(function(x){return x[0]===k})[0];return ['df:'+k,c[1]]});
  var semHor=dias.every(function(d){return cntFlag(d[0])===0});
  var semDif=dif.every(function(d){return cntFlag(d[0])===0});
  return grp('Ordenar','<div class="fchips">'+chips(sorts,function(k){return S.sort===k},'fsort')+'</div>')

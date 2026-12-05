@@ -1174,3 +1174,4 @@ html:not(.kbd) :focus-visible{outline:none!important}
 #fsheet .fdias .filter i{display:none}
 #fsheet .fbar2{box-shadow:0 60px 0 #fff;z-index:3}
 #fsheet{padding-top:6px}
+#fsheet .filter.off,#filters .filter.off{color:#b5b5b5;border:1.5px solid #ededed;opacity:1}
