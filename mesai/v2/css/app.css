@@ -1150,3 +1150,7 @@ html:not(.kbd) :focus-visible{outline:none!important}
 /* 05/12/2026: identidade vermelha com degradê (mesmo do ícone) */
 .btn:not(.ghost):not(.out):not(.saved),.fbar .btn,.onb-btn,.o2-cta,#fsheet .filter.active,.b2 .ic,.tagc.coral{background:var(--grad)!important;border-color:#c4101c}
 .btn:not(.ghost):not(.out):not(.saved){box-shadow:0 6px 16px #c4101c38}
+/* botões das boas-vindas no vermelho: texto branco, sem borda inferior "afundada" */
+.onb .o2-cta,.onb .onb-btn,.onb.o2 .of3 .o2-cta,.onb.o2 .onb-s.offer.of2 .o2-cta{color:#fff!important;border-radius:99px;height:56px;box-shadow:0 8px 18px #c4101c40!important}
+.onb.o2 .of3 .o2-cta{box-shadow:0 8px 18px #c4101c40,0 0 0 10px #fff!important}
+.onb.o2 .of3 p.of3-kick{color:#fff}
