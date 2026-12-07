@@ -19,7 +19,7 @@ const BASE = process.env.BASE || 'http://localhost:8124';
   await p.click('.nav[data-go=buscar]');
   // contagens esperadas vêm dos próprios dados (js/data.js), não de números fixos
   const esp = await p.evaluate(() => {
-    const P = pubPlaces(), txt = x => (x.n + ' ' + x.g + ' ' + x.c + ' ' + x.d + ' ' + x.e + ' ' + x.r).toLowerCase();
+    const P = pubPlaces(), txt = x => (x.n + ' ' + x.g + ' ' + x.c + ' ' + x.d + ' ' + x.e + ' ' + x.r).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
     return { n: P.length, tel: P.filter(x => x.t).length, burg: P.filter(x => txt(x).includes('burg')).length };
   });
   ok((await p.$$('#list .place')).length === esp.n && esp.n > 0, esp.n + ' lugares publicados');
