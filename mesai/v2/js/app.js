@@ -48,8 +48,12 @@ function openNow(p){var h=p.h;if(!Array.isArray(h)||!h.length)return null;
 var MOMENTS=[['cafe','Café da manhã'],['almoco','Almoço'],['janta','Janta'],['lanche','Lanche']];
 var FLAGS=[['open','Aberto agora'],['tel','Tem telefone'],['shop','No shopping'],['amb','Ambiente que marquei'],['kid','Aceita criança'],['pet','Aceita pet']];
 function hasMoments(){return pubPlaces().some(function(p){return Array.isArray(p.mo)&&p.mo.length})}
+function nrm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+var QSYN={'prato feito':['self','caseira','marmit','executivo'],'pf':['self','caseira','executivo'],'almoco':['self','caseira','executivo'],'vegetariano':['vegeta','vegan','natural','salada'],'vegano':['vegan','vegeta','natural'],'hamburguer':['hamburg','burger'],'lanche':['lanch','burger','hamburg'],'cerveja':['bar','chopp','boteco'],'acai':['acai'],'doce':['doce','confeit','sorvet'],'cafe':['cafe','padar']};
+var QDIF={'kids':'kids','crianca':'kids','criancas':'kids','infantil':'kids','pet':'pet','pets':'pet','cachorro':'pet','reserva':'reserva','reservar':'reserva','wifi':'wifi','wi-fi':'wifi','estacionamento':'estac','ar condicionado':'ar','ao ar livre':'externa','musica':'musica'};
+function qMatch(p,t){var q=nrm(S.q).trim(),tx=nrm(t);if(tx.indexOf(q)>-1)return true;if(QDIF[q])return hasDif(p,QDIF[q])||(QDIF[q]==='kids'&&p.kid===true)||(QDIF[q]==='pet'&&p.pet===true);var s=QSYN[q];if(s)for(var i=0;i<s.length;i++)if(tx.indexOf(s[i])>-1)return true;var w=q.split(/\s+/).filter(function(x){return x.length>2});return w.length>1&&w.every(function(x){return tx.indexOf(x)>-1})}
 function match(p){var t=(p.n+' '+p.g+' '+p.c+' '+p.d+' '+p.e+' '+p.r).toLowerCase();
- if(S.q&&t.indexOf(S.q.toLowerCase())<0)return false;
+ if(S.q&&!qMatch(p,t))return false;
  if(S.cat!=='Tudo'&&p.g!==S.cat)return false;
  if(S.region!=='Tudo'&&region(p)!==S.region)return false;
  if(S.flags.indexOf('tel')>-1&&!p.t)return false;
@@ -138,7 +142,7 @@ function renderSearch(){
  $('count').textContent=rows.length+(rows.length===1?' lugar encontrado':' lugares encontrados');
  var map=S.mode==='map';$('list').hidden=map;$('map').hidden=!map;
  $('modeList').classList.toggle('on',!map);$('modeMap').classList.toggle('on',map);$('modeList').setAttribute('aria-pressed',!map);$('modeMap').setAttribute('aria-pressed',map);
- $('list').innerHTML=rows.length?rows.map(placeCard).join(''):emptyBox((S.flags.indexOf('kid')>-1||S.flags.indexOf('pet')>-1)?'Ainda estamos confirmando, lugar por lugar, quem aceita crianças e pets. Volte em breve.':'Não encontrei um lugar com esses filtros.');
+ $('list').innerHTML=rows.length?rows.map(placeCard).join(''):emptyBox((S.flags.indexOf('kid')>-1||S.flags.indexOf('pet')>-1)?'Ainda estamos confirmando, lugar por lugar, quem aceita crianças e pets. Volte em breve.':(S.q&&/barat|conta|preco|promo/.test(nrm(S.q))?'Ainda não mostramos preços: estamos conferindo com cada lugar para não errar. Tente buscar por tipo, como lanchonete ou pastel.':S.q&&QDIF[nrm(S.q).trim()]?'Ainda ninguém confirmou esse diferencial por aqui. Já foi a algum lugar assim? Marque no lugar para ajudar a vizinhança.':S.q?'Nada com “'+esc(S.q)+'” por enquanto. Tente outra palavra, como pizza, café ou o nome da rua.':'Não encontrei um lugar com esses filtros.'));
  if(map)renderMap(rows);
 }
 function valid(p){return typeof p.lat==='number'&&typeof p.lng==='number'&&p.lat<-9.3&&p.lat>-9.9&&p.lng<-35.5&&p.lng>-36.0}
