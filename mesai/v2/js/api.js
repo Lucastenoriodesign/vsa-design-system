@@ -104,6 +104,7 @@ var API = (function () {
         .then(function (r) { if (!r.ok) throw new Error('upload falhou'); var url = URL + '/storage/v1/object/public/avatars/' + path + '?v=' + Date.now();
           return http('/rest/v1/profiles?id=eq.' + session.user.id, { method: 'PATCH', body: { avatar_url: url }, prefer: 'return=minimal' }).then(function () { return url; }); });
     },
+    ownerClaim: function (c) { c.user_id = session.user.id; return http('/rest/v1/owner_claims', { method: 'POST', body: c, prefer: 'return=minimal' }); },
     isAdmin: function () { return http('/rest/v1/admins?select=user_id').then(function (r) { return !!(r && r.length); }); },
     checkin: function (placeId) { return http('/rest/v1/checkins', { method: 'POST', body: { user_id: session.user.id, place_id: placeId }, prefer: 'return=minimal' }); },
     saved: function () { return http('/rest/v1/saved_places?select=place_id'); },

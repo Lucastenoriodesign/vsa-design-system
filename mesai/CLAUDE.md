@@ -53,5 +53,5 @@ App de Lucas Tenório (MESAÍ APP LTDA, CNPJ 45.165.617/0001-03, Maceió/AL). Gu
 2. E-mail de confirmação do Supabase (limite de ~2/hora no plano grátis): desligar a confirmação ou ligar o Resend.
 3. Link mais apresentável (repositório `mesai` próprio ou domínio mesai.com.br).
 4. Semear a comunidade com posts reais.
-5. Ilustrações finais das boas-vindas, imagem de prévia do link (WhatsApp/Instagram), página "Como instalar".
+5. ilustrações finais das boas-vindas (prévia do link e página "Como instalar" já feitas).
 6. Push notifications (precisa Firebase e conta Apple).
