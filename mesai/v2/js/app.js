@@ -425,7 +425,7 @@ function renderPlan(){var d=trialLeft();if($('rvPlan'))$('rvPlan').textContent=d
 window.addEventListener('hashchange',route);
 renderAll();route();
 
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){try{var hadSW=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(hadSW&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js').then(function(r){r.update();document.addEventListener('visibilitychange',function(){if(!document.hidden)r.update()})}).catch(function(){})}catch(e){}})}
 
 /* Banners da tela inicial: indicador acompanha o arrasto lateral */
 (function(){
