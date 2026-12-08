@@ -1187,3 +1187,17 @@ html:not(.kbd) :focus-visible{outline:none!important}
 .quick-row.qr2 .qk{font-weight:500!important;min-height:52px!important}
 .o2-free{margin:12px auto 0!important;display:inline-block;padding:8px 14px;border-radius:12px;background:#fdecec;color:#7a0d14!important;font-size:14px!important;line-height:1.35;max-width:92%}
 .o2-free b{color:#c4101c}
+/* Planos clean (08/12) */
+.of3 .of3-badge,.of3 .of3-sp,.of3 .of3-time{display:none!important}
+.of3 .of3-head{background:none!important;border:0!important;box-shadow:none!important;padding:8px 0 4px!important;text-align:left!important}
+.of3 .of3-title{font-size:28px!important;line-height:1.1!important;color:#111!important;text-align:left!important}
+.of3 .of3-kick{background:none!important;color:#c4101c!important;padding:0!important;font-size:15px!important;box-shadow:none!important;margin-top:8px!important;display:block!important;text-align:left!important}
+.of3 .of3-tabs{background:#f3f3f3!important;border:0!important;box-shadow:none!important}
+.of3 .of3-tabs .on{background:#fff!important;color:#111!important;box-shadow:0 1px 3px #0002!important}
+.of3 .of3-opt{background:#fff!important;border:1.5px solid #e5e5e5!important;box-shadow:none!important}
+.of3 .of3-opt.on{border-color:#111!important}
+.of3 .of3-opt .of3-rd{border-color:#bbb!important;background:#fff!important}
+.of3 .of3-opt.on .of3-rd{border-color:#111!important;box-shadow:inset 0 0 0 5px #111!important;background:#fff!important}
+.of3 .of3-nm em{background:#f1f1f1!important;color:#333!important}
+.of3 .of3-fine{font-size:12px!important;color:#888!important}
+.of3 .onb-x,.onb .onb-x{border:0!important;background:#f3f3f3!important;box-shadow:none!important}
