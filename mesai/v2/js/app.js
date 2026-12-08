@@ -71,7 +71,8 @@ function sorted(a){if(S.sort==='comp')return byComplete(a);if(S.sort==='dist')re
 function pic(p){var a=photosOk[p.id];return a?a.u:p.foto}
 function photos(p){var l=(Array.isArray(p.fotos)?p.fotos:[]).filter(Boolean);if(!l.length&&pic(p))l=[pic(p)];return l.slice(0,3)}
 function complete(p){return(photos(p).length?3:0)+(p.t?1:0)+(p.h?1:0)+(typeof p.lat==='number'?1:0)}
-function byComplete(a){return a.slice().sort(function(x,y){return complete(y)-complete(x)||x.n.localeCompare(y.n)})}
+function openRank(p){var o=openNow(p);return o===true?0:o===false?2:1}
+function byComplete(a){return a.slice().sort(function(x,y){return openRank(x)-openRank(y)||complete(y)-complete(x)||x.n.localeCompare(y.n)})}
 var COV={'Restaurantes':['#e4efe3','#2f6a4f'],'Hamburguerias':['#ffe9cf','#8a4b0c'],'Pizzarias':['#fff0c9','#8a5d00'],'Lanchonetes':['#fde3e3','#b0141e'],'Pastelarias':['#ffe9d0','#8d4f10'],'Cafeterias e padarias':['#efe3d6','#6b4a33'],'Açaíterias':['#f1e4f3','#6d2f7a'],'Bares':['#f6e7c8','#7a4a12']};
 function photo(p,cls){var u=pic(p),c=COV[p.g]||['#efe9df','#5c564e'],ini=(p.n.replace(/[^A-Za-zÀ-ÿ0-9]/g,' ').trim()[0]||'M').toUpperCase();
  return '<span class="'+cls+' cov" style="--c1:'+c[0]+';--c2:'+c[1]+'" aria-hidden="true"><b>'+esc(ini)+'</b>'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" referrerpolicy="no-referrer" data-oe="rm">':(p.logo?'<img class="lg" src="'+esc(p.logo)+'" alt="" loading="lazy" data-oe="rm">':''))+'</span>'}
